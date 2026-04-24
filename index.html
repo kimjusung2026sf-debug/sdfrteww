@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>김주성 — 자기소개</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Noto+Sans+KR:wght@600;800;900&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a href="#top" class="logo" aria-label="홈으로 이동">
+          <span class="logo-mark"></span>
+          <span class="logo-text">김주성<span class="logo-accent">.</span></span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="siteNav"
+          aria-label="메뉴 열기"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+        <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+          <ul class="nav-list">
+            <li><a href="#top" class="nav-link">Home</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-stars" aria-hidden="true"></div>
+        <div class="collision-scene" aria-hidden="true">
+          <div class="planet planet--a"></div>
+          <div class="planet planet--b"></div>
+          <div class="planet-shock planet-shock--a"></div>
+          <div class="planet-shock planet-shock--b"></div>
+          <div class="impact-flash"></div>
+          <div class="fire-core"></div>
+          <div class="fire-plume fire-plume--1"></div>
+          <div class="fire-plume fire-plume--2"></div>
+          <div class="fire-plume fire-plume--3"></div>
+          <div class="debris-ring"></div>
+          <canvas class="collision-canvas" id="collisionCanvas" width="800" height="800"></canvas>
+        </div>
+        <div class="unicorn-battle" aria-hidden="true">
+          <div class="unicorn-battle-inner">
+            <div class="unicorn-duelist unicorn-duelist--high">
+              <svg
+                class="unicorn-svg"
+                viewBox="0 0 220 180"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <defs>
+                  <linearGradient id="ubHorn" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#c9a050" />
+                    <stop offset="55%" stop-color="#ffe9b8" />
+                    <stop offset="100%" stop-color="#fff5dc" />
+                  </linearGradient>
+                </defs>
+                <path
+                  class="u-tail"
+                  d="M28 88c-18-22-12-44 8-52"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                />
+                <ellipse class="u-body" cx="98" cy="72" rx="58" ry="36" fill="currentColor" />
+                <path
+                  class="u-neck"
+                  d="M132 58c24-6 52 4 58 32 4 18-8 34-26 38-18 4-38-6-46-24"
+                  fill="currentColor"
+                />
+                <ellipse class="u-snout" cx="184" cy="94" rx="16" ry="11" fill="#ffd6ea" />
+                <circle class="u-eye" cx="170" cy="84" r="4.5" fill="#12131a" />
+                <path
+                  class="u-mane"
+                  d="M148 52c10-16 32-20 48-8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="9"
+                  stroke-linecap="round"
+                  opacity="0.85"
+                />
+                <path class="u-horn u-horn--1" d="M178 88L152 158" fill="none" stroke="url(#ubHorn)" stroke-width="5.5" stroke-linecap="round" />
+                <path class="u-horn u-horn--2" d="M168 92L156 132" fill="none" stroke="url(#ubHorn)" stroke-width="4" stroke-linecap="round" />
+                <path class="u-horn u-horn--3" d="M188 94L206 138" fill="none" stroke="url(#ubHorn)" stroke-width="3.5" stroke-linecap="round" />
+                <path class="u-horn u-horn--4" d="M156 96L128 124" fill="none" stroke="url(#ubHorn)" stroke-width="3.2" stroke-linecap="round" />
+                <g class="u-legs" stroke="currentColor" stroke-width="7" stroke-linecap="round">
+                  <path d="M72 98v38M100 102v36M118 104v32M54 96v34" />
+                </g>
+              </svg>
+            </div>
+            <div class="unicorn-clash-spark"></div>
+            <div class="unicorn-duelist unicorn-duelist--low">
+              <svg
+                class="unicorn-svg"
+                viewBox="0 0 220 180"
+                xmlns="http://www.w3.org/2000/svg"
+                focusable="false"
+              >
+                <defs>
+                  <linearGradient id="ubHorn2" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#c9a050" />
+                    <stop offset="55%" stop-color="#ffe9b8" />
+                    <stop offset="100%" stop-color="#fff5dc" />
+                  </linearGradient>
+                </defs>
+                <path
+                  class="u-tail"
+                  d="M28 98c-18 22-12 44 8 52"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                />
+                <ellipse class="u-body" cx="98" cy="118" rx="58" ry="36" fill="currentColor" />
+                <path
+                  class="u-neck"
+                  d="M132 132c24 6 52-4 58-32 4-18-8-34-26-38-18-4-38 6-46 24"
+                  fill="currentColor"
+                />
+                <ellipse class="u-snout" cx="184" cy="86" rx="16" ry="11" fill="#e8deff" />
+                <circle class="u-eye" cx="170" cy="96" r="4.5" fill="#12131a" />
+                <path
+                  class="u-mane"
+                  d="M148 138c10 16 32 20 48 8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="9"
+                  stroke-linecap="round"
+                  opacity="0.85"
+                />
+                <path class="u-horn u-horn--1" d="M178 92L152 22" fill="none" stroke="url(#ubHorn2)" stroke-width="5.5" stroke-linecap="round" />
+                <path class="u-horn u-horn--2" d="M168 88L156 48" fill="none" stroke="url(#ubHorn2)" stroke-width="4" stroke-linecap="round" />
+                <path class="u-horn u-horn--3" d="M188 86L206 42" fill="none" stroke="url(#ubHorn2)" stroke-width="3.5" stroke-linecap="round" />
+                <path class="u-horn u-horn--4" d="M156 84L128 56" fill="none" stroke="url(#ubHorn2)" stroke-width="3.2" stroke-linecap="round" />
+                <g class="u-legs" stroke="currentColor" stroke-width="7" stroke-linecap="round">
+                  <path d="M72 142v38M100 138v36M118 136v32M54 144v34" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="hero-content hero-content--center">
+          <h1 id="hero-title" class="hero-name">김주성</h1>
+          <p class="hero-tagline">소프트웨어 · 만들기 · 탐구</p>
+          <div class="hero-actions hero-actions--center">
+            <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+            <a href="#contact" class="btn btn-ghost">연락하기</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section projects" id="projects" aria-labelledby="projects-title">
+        <div class="section-inner">
+          <header class="section-header">
+            <p class="section-eyebrow">Selected work</p>
+            <h2 id="projects-title" class="section-title">Projects</h2>
+            <p class="section-desc">최근에 진행한 대표 프로젝트입니다.</p>
+          </header>
+          <ul class="project-grid">
+            <li>
+              <article class="project-card">
+                <div class="project-card-media">
+                  <img
+                    src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+                    alt=""
+                    width="800"
+                    height="520"
+                    loading="lazy"
+                  />
+                  <span class="project-card-badge">Web App</span>
+                </div>
+                <div class="project-card-body">
+                  <h3 class="project-card-title">Analytics Dashboard</h3>
+                  <p class="project-card-text">
+                    실시간 데이터 시각화와 다크 모드를 지원하는 관리자 대시보드.
+                  </p>
+                  <ul class="project-card-tags">
+                    <li>React</li>
+                    <li>D3</li>
+                    <li>TypeScript</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="project-card">
+                <div class="project-card-media">
+                  <img
+                    src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80"
+                    alt=""
+                    width="800"
+                    height="520"
+                    loading="lazy"
+                  />
+                  <span class="project-card-badge">Mobile</span>
+                </div>
+                <div class="project-card-body">
+                  <h3 class="project-card-title">Focus Timer</h3>
+                  <p class="project-card-text">
+                    짧은 집중 세션과 통계로 생산성을 높이는 PWA 타이머 앱.
+                  </p>
+                  <ul class="project-card-tags">
+                    <li>PWA</li>
+                    <li>IndexedDB</li>
+                    <li>CSS</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="project-card">
+                <div class="project-card-media">
+                  <img
+                    src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80"
+                    alt=""
+                    width="800"
+                    height="520"
+                    loading="lazy"
+                  />
+                  <span class="project-card-badge">Open Source</span>
+                </div>
+                <div class="project-card-body">
+                  <h3 class="project-card-title">Design Tokens Kit</h3>
+                  <p class="project-card-text">
+                    디자인 시스템 토큰을 코드로 동기화하는 CLI와 문서 사이트.
+                  </p>
+                  <ul class="project-card-tags">
+                    <li>Node</li>
+                    <li>Docs</li>
+                    <li>CI</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="section-inner contact-inner">
+          <header class="section-header contact-header">
+            <p class="section-eyebrow">Let’s talk</p>
+            <h2 id="contact-title" class="section-title">Contact</h2>
+            <p class="section-desc">프로젝트나 협업 제안이 있다면 메시지를 남겨 주세요.</p>
+          </header>
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row">
+              <label class="form-field">
+                <span class="form-label">이름</span>
+                <input
+                  type="text"
+                  name="name"
+                  id="name"
+                  class="form-input"
+                  autocomplete="name"
+                  required
+                  minlength="2"
+                  placeholder="홍길동"
+                />
+                <span class="form-error" id="nameError" role="alert"></span>
+              </label>
+              <label class="form-field">
+                <span class="form-label">이메일</span>
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  class="form-input"
+                  autocomplete="email"
+                  required
+                  placeholder="you@example.com"
+                />
+                <span class="form-error" id="emailError" role="alert"></span>
+              </label>
+            </div>
+            <label class="form-field">
+              <span class="form-label">메시지</span>
+              <textarea
+                name="message"
+                id="message"
+                class="form-input form-textarea"
+                rows="5"
+                required
+                minlength="10"
+                placeholder="프로젝트 개요나 일정을 적어 주세요."
+              ></textarea>
+              <span class="form-error" id="messageError" role="alert"></span>
+            </label>
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary" id="submitBtn">보내기</button>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-copy">© <span id="year"></span> 김주성. All rights reserved.</p>
+        <a href="#top" class="footer-top">맨 위로</a>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
